@@ -23,4 +23,17 @@ const getAllHotels = async() => {
   }
 }
 
-module.exports = { createHotels, getAllHotels }
+const getOneHotel = async(hotelId) => {
+  try {
+    const { rows } = await client.query(`
+      SELECT * FROM hotels WHERE id=${hotelId};
+      `);
+
+      const theHotel = rows[0];
+      return theHotel;
+  } catch(err) {
+    console.log(err);
+  }
+}
+
+module.exports = { createHotels, getAllHotels, getOneHotel }

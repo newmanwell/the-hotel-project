@@ -1,4 +1,4 @@
-const { getAllHotels } = require('./db/hotels.cjs');
+const { getAllHotels, getOneHotel } = require('./db/hotels.cjs');
 
 const client = require('./db/client.cjs');
 client.connect();
@@ -12,17 +12,35 @@ app.get('/', (req, res, next) => {
 });
 
 app.get('/api/hotels', async(req, res, next) => {
-  const getHotels = await getAllHotels();
+  try {
+    const getHotels = await getAllHotels();
+    res.send(getHotels);
+  } catch(err) {
+    next(err);
+  } 
+});
 
-  res.send(getHotels)
+app.get('/api/hotels/:id', async(req, res, next) => {
+  try {
+    const { id } = req.params;
+    const singleHotel = await getOneHotel(id);
+
+    if(!singleHotel) {
+      next({status: 400, message: 'Invalid Selection'});
+    }
+
+    res.send(singleHotel);
+  } catch(err) {
+    next(err);
+  }
 });
 
 app.use((req, res, next) => {
-  res.status(404).send('Page Not Found');
+  next({status: 404, message: 'Page Not Found'});
 });
 
 app.use((err, req, res, next) => {
-  res.status(500).send(err);
+  res.status(err.status).send(err.message);
 });
 
 const PORT = process.env.PORT || 3000
