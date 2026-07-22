@@ -6,10 +6,11 @@ client.connect();
 const express = require('express');
 const app = express();
 
+app.use(express.static(`${__dirname}/dist`));
 
-app.get('/', (req, res, next) => {
-  res.send('Welcome to the jungle!');
-});
+// app.get('/', (req, res, next) => {
+//   res.sendFile(`${__dirname}/dist/index.html`);
+// });
 
 app.get('/api/hotels', async(req, res, next) => {
   try {
