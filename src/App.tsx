@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 
 type Hotel = {
+  id: number;
   name: string;
 }
 
@@ -25,7 +26,7 @@ const App = () => {
        <ul>
           {
             allHotels.map((oneHotel) => (
-              <li key={ oneHotel.name }>{ oneHotel.name }</li>
+              <li key={ oneHotel.id }>{ oneHotel.name }</li>
             ))
           }
        </ul>
